@@ -11,7 +11,7 @@ Do not commit:
 - Personal Apple Developer Team IDs, local Xcode user data, or machine-specific
   paths
 - Private agent notes such as `AGENTS.md`, `CLAUDE.md`, `.codex/`, or local
-  `docs/`
+  files in `docs/`
 
 PeekOCR performs screen capture locally on the user's Mac. Captured content,
 history, and permission state should not be added to source control.

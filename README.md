@@ -1,153 +1,90 @@
-# PeekOCR
+<p align="center">
+  <img src="docs/images/icon.png" width="128" height="128" alt="PeekOCR icon">
+</p>
+<h1 align="center">PeekOCR</h1>
+<p align="center">Copy text from anything on your Mac screen.</p>
+<p align="center"><strong>English</strong> &nbsp; <a href="README.es.md">Español</a></p>
+<p align="center">
+  <a href="https://github.com/StevenACZ/PeekOCR/releases/latest"><img src="https://img.shields.io/github/v/release/StevenACZ/PeekOCR?label=release&color=2563eb" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/macOS-15%2B-4b5563?logo=apple&logoColor=white" alt="macOS 15 or later">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-16a34a" alt="MIT license"></a>
+  <a href="https://github.com/StevenACZ/PeekOCR"><img src="https://img.shields.io/github/stars/StevenACZ/PeekOCR?label=stars&color=f59e0b" alt="GitHub stars"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/StevenACZ/PeekOCR/releases/latest"><img src="https://img.shields.io/badge/Download_for_Mac-2563eb?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac"></a>
+  <a href="https://peekocr.stevenacz.com/"><img src="https://img.shields.io/badge/Website-4b5563?style=for-the-badge" alt="Website"></a>
+</p>
 
-PeekOCR is a native macOS menu bar app for fast OCR, QR detection,
-screenshots, live annotation capture, GIF clip recording, and MP4/GIF export.
-
-## Requirements
-
-- macOS 15.0 or later
-- Apple Silicon Mac (`arm64`, M1 and newer)
-- Xcode with command line tools
-- Screen Recording permission for capture
-- Accessibility permission for global hotkeys
+<p align="center">
+  <img src="docs/images/demo.webp" width="760" alt="Selecting a paragraph inside an image with PeekOCR and pasting its text">
+</p>
 
 ## Features
 
-- OCR region capture with clipboard output.
-- QR content detection and copy.
-- Screenshot capture with configurable format, quality, scale, and save
-  location.
-- Instant dimmed selection overlay for every capture mode, with live
-  dimensions readout, flash feedback, and focus-safe picks that preserve
-  transient UI such as menus, popovers, and hover states.
-- Live annotated screenshot flow with region adjustment, arrows,
-  thumbnail-style outlined text (multi-line), highlights, freehand pen,
-  move/resize handles, and undo/redo before export.
-- GIF/MP4 clip recording with an optional duration limit, trim preview, frame
-  snapshots, and GIF/MP4 export.
-- Guided permission setup through the menu bar reminder, settings rows, and
-  missing-permissions window.
-- Selectable capture sounds plus an optional OCR copy confirmation.
-- Recent capture history from the menu bar.
-- Fully bilingual UI (Spanish and English): new installs follow the macOS
-  language, and Settings > General has a picker that switches instantly.
+- **Copy text from anything:** select an area of the screen and its text goes to your clipboard. It reads QR codes too.
+- **Screenshots:** choose the format, quality, scale and folder.
+- **Annotate before you save:** arrows, text, highlights and a freehand pen, with undo and redo.
+- **GIF and MP4 clips:** record an area, trim it, save single frames and export.
+- **Menus stay open:** the selection dims the screen without closing popovers, menus or hover states.
+- **Recent captures:** the last ones are always in the menu bar panel.
+- **Pause the shortcuts** from the panel when another app needs them.
+- **English and Spanish:** follows your system language, or pick one in Settings.
 
-## Quick Start
+### Default shortcuts
 
-```bash
-git clone <repo-url>
+| Action | Shortcut |
+| --- | --- |
+| Copy text | `Shift + Space` |
+| Screenshot | `Command + Shift + 4` |
+| Annotated screenshot | `Command + Shift + 5` |
+| Record a clip | `Command + Shift + 6` |
+
+You can change all of them in Settings.
+
+## Install
+
+You need an Apple Silicon Mac (M1 or later) with macOS 15 or later.
+
+**Download:** get the DMG from the [latest release](https://github.com/StevenACZ/PeekOCR/releases/latest), open it and drag PeekOCR to Applications. It is signed and notarized.
+
+**Homebrew:**
+
+```sh
+brew tap stevenacz/tap
+brew trust stevenacz/tap
+brew install --cask peekocr
+```
+
+PeekOCR looks for new versions on GitHub every 30 minutes and when your Mac wakes. You install them with one click, and you can turn the check off in Settings.
+
+## Permissions
+
+- **Screen Recording:** to capture the area you select.
+- **Accessibility:** for the global shortcuts.
+
+PeekOCR never asks at launch without context: a guide in the app takes you to each permission. If macOS takes a moment to apply Screen Recording, reopen the app.
+
+## Privacy
+
+Text recognition runs on your Mac. Your captures and their text never leave it, and there are no analytics or accounts. The only connection is the update check on GitHub.
+
+## Build from source
+
+You need Xcode with its command line tools.
+
+```sh
+git clone https://github.com/StevenACZ/PeekOCR.git
 cd PeekOCR
 make tools
 make ci-check
 ```
 
-Open `PeekOCR.xcodeproj` in Xcode and run the `PeekOCR` scheme.
+Then open `PeekOCR.xcodeproj` and run the `PeekOCR` scheme.
 
-## Daily Workflow
+## Learn more
 
-```bash
-make format
-make lint
-make build
-```
-
-- `make format` formats changed Swift files with Xcode's bundled
-  `swift-format`.
-- `make lint` checks changed Swift files without editing them.
-- `make ci-check` runs `lint + Debug build`.
-- `make release-check` runs `lint + Release build + size check`.
-- `make install-dev` rebuilds the signed Release app and reinstalls it to
-  `/Applications` for fast local iteration without resetting macOS permissions.
-- `make format-all` and `make lint-all` are explicit full-repo passes; use them
-  only for a planned formatting migration.
-
-Optional hooks:
-
-```bash
-make hooks-install
-```
-
-## Default Shortcuts
-
-| Action | Shortcut |
-|---|---|
-| OCR capture | `⇧ Space` |
-| Screenshot | `⌘⇧4` |
-| Annotated screenshot | `⌘⇧5` |
-| GIF clip | `⌘⇧6` |
-
-All shortcuts can be changed in Settings.
-
-## Permissions
-
-PeekOCR does not trigger permission prompts automatically at launch. If Screen
-Recording or Accessibility is missing, the app surfaces explicit activation UI
-from settings, the menu bar reminder, or a blocked capture attempt.
-
-Screen Recording may lag after being enabled in System Settings depending on
-macOS behavior. Reopen the app or retry the capture flow if macOS has not
-refreshed the permission yet.
-
-## Updates
-
-PeekOCR keeps itself up to date. It checks GitHub Releases once a day and
-offers new versions as a one-click install from the menu bar panel or the
-About window (EdDSA-signed updates via Sparkle; nothing is ever sent to any
-server). The automatic check can be turned off in Settings → General.
-
-## Release Size
-
-Release builds target Apple Silicon only. Measure a built app with:
-
-```bash
-make release
-make size-check
-```
-
-The current Release bundle is expected to contain only:
-
-- `Contents/MacOS/PeekOCR`
-- `Contents/Frameworks/Sparkle.framework` (in-app updates)
-- `Contents/Resources/Assets.car`
-- `Contents/Resources/capture-shutter.m4a`
-- `Contents/Resources/ATTRIBUTIONS.md`
-- `Contents/Resources/es.lproj/Localizable.strings` and
-  `Contents/Resources/en.lproj/Localizable.strings`
-- standard bundle metadata and code signature files
-
-## Public Repo Safety
-
-Tracked and expected to be public:
-
-- Source code, app assets required at runtime, resources, entitlements, Xcode
-  project metadata, Makefile, formatting config, hook config, README,
-  changelog, contributing notes, security notes, and license.
-
-Ignored and intentionally private/local:
-
-- `AGENTS.md`, `CLAUDE.md`, `docs/`, `.codex/`, Xcode user data, build
-  products, logs, crash reports, credentials, `.env*`, screenshots, recordings,
-  DMGs, archives, and local signing files.
-
-Before opening a PR, run:
-
-```bash
-make ci-check
-git diff --check
-```
-
-## Tests
-
-The `PeekOCR` scheme currently has no configured test action. Use
-`make ci-check` as the current local gate.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Security
-
-See [SECURITY.md](SECURITY.md).
+- [Development guide](docs/development.md)
+- [Changelog](CHANGELOG.md), [contributing](CONTRIBUTING.md) and [security](SECURITY.md)
 
 ## License
 

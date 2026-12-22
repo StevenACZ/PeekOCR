@@ -2,7 +2,11 @@
 
 # Local/private documentation
 PEEKOCR_SPEC.md
-/docs/
+/docs/*
+!/docs/development.md
+!/docs/images/
+/docs/images/*
+!/docs/images/demo.webp
 
 # macOS system files
 .DS_Store
@@ -151,3 +155,4 @@ temp/
 !PeekOCR/Resources/capture-shutter.m4a
 !PeekOCR/Resources/ATTRIBUTIONS.md
 !PeekOCR/Assets.xcassets/**/*.png
+!/docs/images/icon.png
